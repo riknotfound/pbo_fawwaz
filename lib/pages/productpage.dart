@@ -1,6 +1,7 @@
 // lib/pages/productpage.dart
 import 'package:apiflutter/pages/addproductpage.dart';
 import 'package:apiflutter/pages/editproduct.dart';
+import 'package:apiflutter/pages/productdetail.dart';
 import 'package:flutter/material.dart';
 import 'package:apiflutter/services/api_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -210,7 +211,35 @@ class _ProductPageState extends State<ProductPage> {
       elevation: 4,
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
-        onTap: () {},
+        onTap: () async {
+  debugPrint('TAP PRODUCT: $p');
+
+  final product = Map<String, dynamic>.from(p);
+
+  final id = product['id'] ??
+      product['id_produk'] ??
+      product['product_id'] ??
+      product['id_product'] ??
+      product['id_toko_produk'];
+
+  if (product['id'] == null && id != null) {
+    product['id'] = id.toString();
+  }
+
+  final result = await Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (_) => ProductDetailPage(
+        product: product,
+        productId: id,
+      ),
+    ),
+  );
+
+  if (result == true) {
+    await loadProductsAndStore();
+  }
+},
         borderRadius: BorderRadius.circular(12),
         child: Padding(
           padding: const EdgeInsets.all(12),
@@ -282,7 +311,7 @@ class _ProductPageState extends State<ProductPage> {
       ),
     );
   }
-
+  
   Widget _buildBody() {
     if (loading) {
       return Center(

@@ -126,7 +126,7 @@ class _LoginState extends State<Login> {
                             // username
                             _buildInput(
                               controller: _usernameCtrl,
-                              hint: 'Username / Email',
+                              hint: 'Username',
                               icon: Icons.person_outline,
                               obscure: false,
                             ),

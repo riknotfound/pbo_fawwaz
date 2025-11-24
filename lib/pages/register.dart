@@ -143,7 +143,7 @@ class _RegisterState extends State<Register> {
 
                             _buildInput(controller: _namaCtrl, hint: 'Nama Lengkap', icon: Icons.person_outline),
                             const SizedBox(height: 12),
-                            _buildInput(controller: _usernameCtrl, hint: 'Username / Email', icon: Icons.email_outlined),
+                            _buildInput(controller: _usernameCtrl, hint: 'Username', icon: Icons.email_outlined),
                             const SizedBox(height: 12),
                             _buildInput(controller: _kontakCtrl, hint: 'Nomor Telepon', icon: Icons.phone_android_outlined, keyboardType: TextInputType.phone),
                             const SizedBox(height: 12),
